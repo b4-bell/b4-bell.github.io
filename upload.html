@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رفع الملفات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="img/bell.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="laila" src="img/laila.svg" alt="أ. ليلى الصالحية"><span class="bar"></span>
+  <span class="qabl"><img src="img/bell.svg" alt=""><img src="img/name-dark.png" alt="قبل الجرس"></span>
+</div></header>
+<main class="wrap admin">
+  <h1>رفع الملفات</h1>
+  <p>الرفع من هنا يحتاج مفتاحًا خاصًا. زوار الموقع يستطيعون التنزيل فقط.</p>
+  <section id="login">
+    <h2>تفعيل الرفع لأول مرة</h2>
+    <ol>
+      <li><a id="mk" target="_blank" rel="noopener">إنشاء المفتاح من GitHub</a></li>
+      <li>في Repository access: اختيار Only select repositories ثم مستودع هذا الموقع <bdi id="repo"></bdi></li>
+      <li>في Permissions: التأكد من Contents بصلاحية Read and write</li>
+      <li>نسخ المفتاح ولصقه هنا</li>
+    </ol>
+    <form id="keyF">
+      <label for="key">المفتاح</label><input id="key" type="password" autocomplete="off" dir="ltr" required>
+      <p>يُحفظ في هذا المتصفح فقط. يُستخدم على جهاز شخصي.</p>
+      <br><button class="btn">تفعيل</button>
+    </form>
+  </section>
+  <section id="up" hidden>
+    <form id="upF">
+      <label class="drop" id="drop"><input type="file" id="pick" multiple>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></svg>
+        اختيار الملفات أو سحبها إلى هنا<small>حتى ٢٥ م.ب للملف الواحد</small></label>
+      <div id="picks"></div>
+      <br><button class="btn" id="send" disabled>رفع إلى الموقع</button>
+    </form>
+  </section>
+  <p class="msg" id="msg" role="status" hidden></p>
+  <section id="have" hidden><h2>الملفات في الموقع</h2><div id="rows"></div><br><button class="btn line" id="out">إزالة المفتاح من هذا الجهاز</button></section>
+</main>
+<script src="common.js"></script>
+<script src="upload.js"></script>
+</body>
+</html>

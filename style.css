@@ -1,0 +1,108 @@
+@font-face{font-family:Baloo;src:url(fonts/baloo.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--y:#F6C445;--g:#0B4F52;--p:#CDBDF0;--w:#FFFBEF;--g1:#58BCCB;--g2:#E49341;--g3:#D55658;--g4:#A3C555}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--g);font:500 17px/1.6 Baloo,"Baloo Bhaijaan 2",Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.25;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 22px;border:0;border-radius:14px;background:var(--g);color:var(--w);font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#083b3d}.btn svg{width:22px;height:22px;flex:none}
+.btn.line{background:none;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}.btn.line:hover{background:var(--g);color:var(--w)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* الرأس */
+.top .wrap{display:flex;align-items:center;gap:22px;padding-block:14px}
+.top .laila{height:88px;width:auto}
+.top .bar{width:2px;height:58px;background:var(--g);opacity:.25}
+.top .qabl{display:flex;align-items:center;gap:12px}
+.top .qabl img:first-child{height:58px}.top .qabl img:last-child{height:44px}
+.top .btn{margin-inline-start:auto}
+
+/* الواجهة */
+.hero{background:var(--y);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.2}
+.hero p{font-size:clamp(18px,2vw,22px);margin:12px 0 26px;max-width:26em}
+.hero .txt{padding-block:48px}
+.scene{align-self:end;width:100%;height:auto;display:block}
+.sheet{animation:drop .7s cubic-bezier(.2,.9,.3,1.2) backwards}
+.sheet:nth-child(2){animation-delay:.12s}.sheet:nth-child(3){animation-delay:.24s}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+
+/* شريط الصفوف */
+.grades{display:grid;grid-template-columns:repeat(5,1fr);border-block:5px solid var(--g)}
+.grades button{border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 8px;cursor:pointer;background:var(--c)}
+.grades span{display:inline-block;padding:3px 18px;border-radius:10px;background:var(--w);font-weight:700}
+.grades small{display:block;width:fit-content;margin:7px auto 0;padding:0 12px;border-radius:99px;background:var(--g);color:var(--w);font-size:14px;font-weight:600}
+.grades button[aria-pressed=true] span{background:var(--g);color:var(--w)}
+.grades button:focus-visible{outline-offset:-6px}
+
+/* الملفات */
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:36px 22px}
+.tools h2{font-size:32px;margin-inline-end:auto}
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;box-shadow:inset 0 0 0 2px var(--g)}
+.seg button{min-height:44px;padding:2px 18px;border:0;border-radius:12px;background:none;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:var(--w)}
+input,select{min-height:52px;width:100%;padding:6px 16px;border:2px solid var(--g);border-radius:14px;background:#fff}
+input::placeholder{color:#4d7678;opacity:1}
+.tools input{width:240px}
+#list{list-style:none;margin:0;padding:0 0 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px var(--g)}
+.card .pic{height:150px;display:grid;place-items:end center;background:var(--c);overflow:hidden}
+.card .pic svg{height:128px;transition:transform .25s}
+.card:hover .pic svg{transform:translateY(-8px)}
+.card .strip{height:12px;border-block:2px solid var(--g);background:var(--s)}
+.card .in{display:flex;flex-direction:column;flex:1;gap:4px;padding:16px 18px 18px}
+.card h3{font-size:21px;overflow-wrap:anywhere}
+.card p{font-size:15px;margin-bottom:12px}
+.card .btn{margin-top:auto}
+.empty{text-align:center;padding:36px 0 90px}.empty img{height:120px;margin:0 auto 16px}.empty h3{font-size:26px}
+.note{background:var(--p);text-align:center;padding:9px 20px;font-weight:600}
+#say{position:fixed;inset:auto 0 24px;margin:auto;width:fit-content;max-width:calc(100% - 40px);padding:12px 24px;border-radius:14px;background:var(--g);color:var(--w);font-weight:600;box-shadow:0 6px 24px #0b4f5255}
+
+/* الانستجرام والتذييل */
+.insta{background:var(--p)}
+.insta .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;padding-block:44px}
+.insta .face{width:104px;height:104px;border-radius:50%;background:var(--y);display:grid;place-items:center}
+.insta .face img{width:62px}
+.insta h2{font-size:30px}.insta .btn{margin-inline-start:auto;font-size:19px;min-height:56px}
+footer{background:var(--g);color:var(--w)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding-block:34px}
+footer .laila{height:104px}footer .name{height:48px}
+footer p{margin-inline-start:auto}
+
+@media(max-width:760px){
+ .wrap{width:calc(100% - 32px)}
+ .top .wrap{gap:12px;padding-block:10px}.top .laila{height:66px}.top .bar{height:42px}
+ .top .qabl{gap:8px}.top .qabl img:first-child{height:42px}.top .qabl img:last-child{height:31px}
+ .top .btn{padding:0;width:48px}.top .btn span{display:none}
+ .hero .wrap{grid-template-columns:1fr;gap:0}.hero .txt{padding-block:30px 6px}
+ .scene{max-height:270px}
+ .grades button{padding:12px 2px}.grades span{padding:2px 8px;font-size:15px}
+ .tools h2{width:100%;font-size:28px}.seg,.tools input{width:100%}.seg button{flex:1;padding-inline:6px}
+ .insta .btn{margin:0;width:100%}footer p{margin:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* صفحة الرفع */
+.admin{max-width:760px;padding-block:32px 80px}
+.admin h1{font-size:36px}.admin h2{font-size:25px;margin-bottom:12px}
+.admin section{margin-top:26px;padding:24px;border-radius:22px;background:#fff;box-shadow:0 0 0 2px var(--g)}
+.admin label{display:block;margin-top:14px;font-weight:700}
+.admin ol{margin:0 0 6px;padding-inline-start:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{display:grid!important;place-items:center;text-align:center;gap:4px;padding:30px 16px;border:3px dashed var(--g);border-radius:18px;background:var(--y);cursor:pointer}
+.drop.over{background:var(--p)}.drop svg{width:44px;height:44px}
+.drop:focus-within{outline:3px solid var(--g);outline-offset:3px}
+.drop input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0;border:0}
+.pick{margin-top:18px;padding-top:6px;border-top:2px solid var(--y)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:12px;border-top:2px solid var(--w)}
+.row div{flex:1 1 200px;overflow-wrap:anywhere}.row small{display:block;font-size:14px}
+.row .btn{min-height:44px;padding-inline:16px}
+.msg{margin-top:14px;padding:10px 16px;border-radius:12px;background:var(--p);font-weight:600}
+.msg.bad{background:#D8352A;color:#fff}
