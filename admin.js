@@ -124,7 +124,8 @@
   // ---------- الإحصائيات
   const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10); // أيام GoatCounter بتوقيت UTC
   async function count(path, start) {
-    const r = await fetch(`${statsBase(stats)}/counter/${path}.json` + (start ? '?start=' + start : ''));
+    // GoatCounter يحفظ الرد نفسه حتى ٤ ساعات، فلا تظهر الزيارة الجديدة فورًا
+    const r = await fetch(`${statsBase(stats)}/counter/${encodeURIComponent('/' + path)}.json` + (start ? '?start=' + start : ''));
     if (r.status === 404) return 0; // لا توجد زيارات في هذه المدة
     if (!r.ok) throw new Error(r.status);
     return +(await r.json()).count.replace(/\D/g, '') || 0;
@@ -150,7 +151,7 @@
         panel(p, { all: since[15], today: since[13], week: since[7], month: since[14] }, daily);
       });
       counts = Object.fromEntries(ready.map((f, i) => [f.path, got[32 + i]]));
-      $('sNote').textContent = 'الأرقام تقريبية: الشخص الواحد يُحسب مرة كل ٨ ساعات تقريبًا، وبعض المتصفحات تمنع العدّ. زياراتك من هذا الجهاز لا تُحسب. التحديث كل نصف ساعة تقريبًا، واليوم يبدأ ٤ صباحًا بتوقيت عُمان.';
+      $('sNote').textContent = 'الأرقام تقريبية: الشخص الواحد يُحسب مرة كل ٨ ساعات تقريبًا، وبعض المتصفحات تمنع العدّ. زياراتك من هذا الجهاز لا تُحسب. الأرقام الجديدة قد تتأخر حتى ٤ ساعات، واليوم يبدأ ٤ صباحًا بتوقيت عُمان.';
       if (!busy && !document.querySelector('#rows form')) rows(); else board();
     } catch { if (me === run) { $('sNote').textContent = ''; $('sErr').hidden = false; } }
   }
