@@ -20,7 +20,7 @@
     $('steps').replaceChildren(...steps().map(t => el('li', { textContent: t })));
     $('how').showModal();
   };
-  // التطبيق المثبت على الآيفون لا يقرأ مفتاح Safari ولا يعرض شريط العنوان: خمس ضغطات على الشعار تفتح صفحة الدخول (المفتاح مطلوب فيها)
-  if (installed) document.querySelector('.qabl').addEventListener('click', e => { if (e.detail === 5) location.href = 'admin.html'; });
+  // التطبيق المثبت على الآيفون لا يقرأ مفتاح Safari ولا يعرض شريط العنوان: مدخل اللوحة في أسفل التطبيق المثبت فقط، والمفتاح مطلوب فيها
+  $('enter').hidden = !installed;
   $('how').onclick = e => { if (e.target === $('how')) $('how').close(); };
 }

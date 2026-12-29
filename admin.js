@@ -8,7 +8,7 @@
   $('repo').textContent = repo;
   $('mk').href = `https://github.com/settings/personal-access-tokens/new?name=b4bell-upload&description=Website+upload&target_name=${owner}&expires_in=366&contents=write`;
 
-  function msg(t, bad) { $('msg').textContent = t; $('msg').className = 'msg' + (bad ? ' bad' : ''); $('msg').hidden = !t; }
+  function msg(t, bad) { $('msg').textContent = t; $('msg').className = 'msg' + (bad ? ' bad' : ''); $('msg').hidden = !t; if (t && bad) $('msg').scrollIntoView({ block: 'nearest' }); }
   async function gh(path, method = 'GET', body) {
     const r = await fetch(api + path, { method, cache: 'no-store', body: body && JSON.stringify(body),
       headers: { Authorization: 'Bearer ' + key, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
@@ -206,8 +206,33 @@
     branch = r.default_branch; ({ files, stats = '' } = await readDoc(branch));
     $('login').hidden = true; $('panel').hidden = false; tab(); rows(); loadStats();
   }
-  $('keyF').onsubmit = async e => { e.preventDefault(); key = $('key').value.trim(); msg('جارٍ التحقق…');
-    try { await open(); try { localStorage.setItem(KEY, key); } catch {} $('key').value = ''; msg(''); } catch (x) { key = ''; msg(why(x), true); } };
+  async function login(k) {
+    key = k.replace(/[^\x21-\x7e]/g, ''); msg('جارٍ التحقق…'); // المسافات والأسطر الزائدة عند اللصق
+    if (!/^(github_pat|gh[a-z])_/.test(key)) { key = ''; return msg('المنسوخ ليس المفتاح. يبدأ المفتاح بـ github_pat', true); }
+    try { await open(); try { localStorage.setItem(KEY, key); } catch {} $('key').value = ''; msg(''); } catch (x) { key = ''; msg(why(x), true); }
+  }
+  $('keyF').onsubmit = e => { e.preventDefault(); login($('key').value); };
+  $('paste').hidden = !navigator.clipboard?.readText;
+  $('paste').onclick = async () => { let t; try { t = await navigator.clipboard.readText(); } catch { return msg('لم يسمح المتصفح باللصق. يمكن اللصق في الخانة يدويًا.', true); } login(t); };
+
+  // الجهاز الجديد: الرابط من رمز QR ثم الرقم
+  const code = location.hash.startsWith(LINK) ? location.hash.slice(LINK.length) : '';
+  if (code) history.replaceState(null, '', location.pathname);
+  if (code && !key) { $('pinF').hidden = false; $('byKey').hidden = true; }
+  $('pinF').onsubmit = async e => { e.preventDefault(); msg('جارٍ التحقق…'); let k;
+    try { k = await openKey(code, digits($('pin').value)); } catch { return msg('الرقم غير صحيح. يُرجى كتابته كما يظهر بجانب الرمز.', true); } login(k); };
+  // الجهاز المفعّل: عرض الرمز والرقم
+  let shut;
+  $('link').onclick = async () => {
+    $('link').disabled = true;
+    try {
+      const s = await sealKey(key), q = qrcode(0, 'L'); q.addData(location.origin + location.pathname + LINK + s.code); q.make();
+      $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); $('pinShow').textContent = s.pin; $('copy').textContent = 'نسخ المفتاح';
+      $('pair').showModal(); clearTimeout(shut); shut = setTimeout(() => $('pair').close(), 180000);
+    } finally { $('link').disabled = false; }
+  };
+  $('pair').onclose = () => { $('qr').replaceChildren(); $('pinShow').textContent = ''; };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(key); $('copy').textContent = 'تم النسخ'; } catch { $('copy').textContent = 'تعذّر النسخ'; } };
   $('out').onclick = () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); };
   if (key) open().catch(x => msg(why(x), true));
 }

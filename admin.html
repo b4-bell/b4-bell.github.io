@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="img/bell.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -19,21 +19,31 @@
   <h1>لوحة التحكم</h1>
   <section id="login">
     <h2>تفعيل اللوحة على هذا الجهاز</h2>
-    <p>اللوحة تحتاج مفتاحًا خاصًا. زوار الموقع يستطيعون التنزيل فقط.</p>
-    <ol>
-      <li><a id="mk" target="_blank" rel="noopener">إنشاء المفتاح من GitHub</a></li>
-      <li>في Repository access: اختيار Only select repositories ثم مستودع هذا الموقع <bdi id="repo"></bdi></li>
-      <li>في Permissions: التأكد من Contents بصلاحية Read and write</li>
-      <li>نسخ المفتاح ولصقه هنا</li>
-    </ol>
-    <form id="keyF">
-      <label for="key">المفتاح</label><input id="key" type="password" autocomplete="off" dir="ltr" required>
-      <p>يُحفظ في هذا المتصفح فقط. يُستخدم على جهاز شخصي.</p>
-      <br><button class="btn">تفعيل</button>
+    <form id="pinF" hidden>
+      <label for="pin">الرقم الظاهر بجانب رمز QR (٦ أرقام)</label><input id="pin" inputmode="numeric" autocomplete="off" dir="ltr" required>
+      <br><br><button class="btn">تفعيل</button>
     </form>
+    <div id="byKey">
+      <p>خطوة واحدة فقط على كل جهاز: لصق المفتاح.</p>
+      <form id="keyF">
+        <button class="btn" type="button" id="paste">لصق المفتاح المنسوخ</button>
+        <label for="key">أو لصقه يدويًا هنا</label><input id="key" type="password" autocomplete="off" dir="ltr" required>
+        <p>يُحفظ في هذا المتصفح فقط. يُستخدم على جهاز شخصي.</p>
+        <br><button class="btn line">تفعيل</button>
+      </form>
+      <details open><summary>المفتاح محفوظ على جهاز آخر</summary>
+        <p>على ذلك الجهاز: فتح لوحة التحكم، ثم «ربط جهاز آخر»، واتباع الخطوات.</p></details>
+      <details><summary>لا يوجد مفتاح</summary><ol>
+        <li><a id="mk" target="_blank" rel="noopener">إنشاء المفتاح من GitHub</a></li>
+        <li>في Repository access: اختيار Only select repositories ثم مستودع هذا الموقع <bdi id="repo"></bdi></li>
+        <li>في Permissions: التأكد من Contents بصلاحية Read and write</li>
+        <li>نسخ المفتاح ثم لصقه هنا</li>
+      </ol></details>
+    </div>
   </section>
   <p class="msg" id="msg" role="status" hidden></p>
   <div id="panel" hidden>
+    <button class="btn line" id="link">ربط جهاز آخر</button>
     <nav class="seg" id="tabs" aria-label="أقسام اللوحة"><a href="#stats">الإحصائيات</a><a href="#upload">رفع ملف</a><a href="#files">الملفات</a></nav>
     <div id="p-stats">
       <section id="setup" hidden>
@@ -75,8 +85,18 @@
     <p class="fine"><button class="link" id="out">إزالة المفتاح من هذا الجهاز</button></p>
   </div>
 </main>
+<dialog id="pair" aria-labelledby="pairT">
+  <h2 id="pairT">ربط جهاز آخر</h2>
+  <ol><li>توجيه كاميرا الجوال إلى الرمز وفتح الرابط</li><li>كتابة هذا الرقم في الصفحة التي تفتح: <strong id="pinShow" dir="ltr"></strong></li></ol>
+  <div id="qr"></div>
+  <p><b>لتطبيق الآيفون المثبت:</b> بعد التفعيل في Safari، الضغط على «ربط جهاز آخر» هناك ثم «نسخ المفتاح»، ولصقه في التطبيق.</p>
+  <form method="dialog"><button class="btn line" type="button" id="copy">نسخ المفتاح</button> <button class="btn">إغلاق</button></form>
+  <p class="fine">الرمز والرقم والمفتاح لك فقط، ولا تُرسل لأحد.</p>
+</dialog>
 <div id="tip" hidden></div>
-<script src="common.js?v=6"></script>
-<script src="admin.js?v=6"></script>
+<script src="common.js?v=7"></script>
+<script src="link.js?v=7"></script>
+<script src="qrcode.js"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>
