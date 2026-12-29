@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>ملفات قبل الجرس</title>
-<meta name="claude:search" content="Arabic right-to-left download library of free classroom files in mathematics and science for grades 1 to 4. Visitors filter by grade and subject, search, and download each file. Bright yellow, deep green and lilac school look with a bell-clock picture. Also known as: free teaching resources site, file sharing page.">
+<meta name="claude:search" content="Arabic right-to-left download library of free classroom files in mathematics and science for grades 1 to 4. Files sit under each subject in term 1 and term 2. Visitors filter by grade, subject and term, search, and download each file. Bright yellow, deep green and lilac school look with a bell-clock picture. Also known as: free teaching resources site, file sharing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ملفات رياضيات وعلوم للصفوف ١-٤، للتنزيل المجاني.">
 <meta name="theme-color" content="#F6C445">
 <link rel="icon" href="img/bell.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <p class="note" id="note" hidden>معاينة: الملفات المعروضة تجريبية وتُحذف عند النشر.</p>
@@ -47,9 +47,12 @@
     <div class="seg" id="subjects" role="group" aria-label="اختيار المادة">
       <button data-v="" aria-pressed="true">الكل</button><button data-v="math" aria-pressed="false">رياضيات</button><button data-v="science" aria-pressed="false">علوم</button>
     </div>
+    <div class="seg" id="terms" role="group" aria-label="اختيار الفصل">
+      <button data-v="" aria-pressed="true">الفصلان</button><button data-v="1" aria-pressed="false">الفصل ١</button><button data-v="2" aria-pressed="false">الفصل ٢</button>
+    </div>
     <input id="q" type="search" placeholder="بحث باسم الملف" aria-label="بحث باسم الملف">
   </div>
-  <ul id="list"></ul>
+  <div id="list"></div>
   <div class="empty" id="empty" hidden><img src="img/bell.svg" alt=""><h3 id="emptyT"></h3><p id="emptyP"></p></div>
 </section>
 <section class="insta"><div class="wrap">
@@ -64,7 +67,7 @@
   <p>جميع الملفات مجانية.</p>
 </div></footer>
 <div id="say" role="status" hidden></div>
-<script src="common.js"></script>
-<script src="app.js"></script>
+<script src="common.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="img/bell.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -35,15 +35,15 @@
     <form id="upF">
       <label class="drop" id="drop"><input type="file" id="pick" multiple>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></svg>
-        اختيار الملفات أو سحبها إلى هنا<small>حتى ٢٥ م.ب للملف الواحد</small></label>
+        اختيار الملفات أو سحبها إلى هنا<small>حتى ٩٥ م.ب للملف الواحد</small></label>
       <div id="picks"></div>
       <br><button class="btn" id="send" disabled>رفع إلى الموقع</button>
     </form>
   </section>
   <p class="msg" id="msg" role="status" hidden></p>
-  <section id="have" hidden><h2>الملفات في الموقع</h2><div id="rows"></div><br><button class="btn line" id="out">إزالة المفتاح من هذا الجهاز</button></section>
+  <section id="have" hidden><h2>الملفات في الموقع</h2><p id="used"></p><div id="rows"></div><br><button class="btn line" id="out">إزالة المفتاح من هذا الجهاز</button></section>
 </main>
-<script src="common.js"></script>
-<script src="upload.js"></script>
+<script src="common.js?v=2"></script>
+<script src="upload.js?v=2"></script>
 </body>
 </html>

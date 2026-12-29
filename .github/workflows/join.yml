@@ -1,0 +1,36 @@
+# الملفات الأكبر من ٢٠ م.ب تصل من صفحة الرفع مجزأة في parts/، وهنا تُجمع في ملف واحد داخل files/
+name: join
+on:
+  push:
+    branches: [main]
+    paths: ['parts/**']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: join
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join, commit, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node join.mjs
+            git add -A
+            git diff --cached --quiet && exit 0
+            git commit -qm "Join large files"
+            if git push -q origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

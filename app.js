@@ -1,6 +1,6 @@
 {
   const $ = id => document.getElementById(id);
-  let files = [], preview = false, grade = '', subject = '';
+  let files = [], preview = false, grade = '', subject = '', term = '';
   // توحيد الحروف حتى يجد البحث «الأعداد» عند كتابة «الاعداد»
   const norm = s => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 
@@ -16,7 +16,7 @@
     a.setAttribute('aria-label', 'تنزيل ' + f.title);
     if (preview) a.onclick = e => { e.preventDefault(); say('هذا ملف تجريبي. التنزيل يعمل بعد نشر الموقع.'); };
     const li = el('li', { className: 'card' }, el('div', { className: 'pic' }, icon(f.path)), el('div', { className: 'strip' }),
-      el('div', { className: 'in' }, el('h3', { textContent: f.title }), el('p', { textContent: `${s[0]} · ${g[0]} · ${sizeText(f.size)}` }), a));
+      el('div', { className: 'in' }, el('h5', { textContent: f.title }), el('p', { textContent: `${g[0]} · ${sizeText(f.size)}` }), a));
     li.style.setProperty('--c', s[1]); li.style.setProperty('--s', g[1]);
     return li;
   }
@@ -30,23 +30,40 @@
       if (b.dataset.v && !hasFiles(b.dataset.v)) b.append(el('small', { textContent: 'قريبًا' }));
     }
   }
+  const termOf = f => +f.term || 0;
   function draw() {
     const q = norm($('q').value.trim());
-    const show = files.filter(f => (!grade || +f.grade === 0 || String(f.grade) === grade) && (!subject || f.subject === subject) && norm(f.title).includes(q));
-    $('list').replaceChildren(...show.map(card));
-    $('empty').hidden = show.length > 0;
+    const show = files.filter(f => (!grade || +f.grade === 0 || String(f.grade) === grade) && (!subject || f.subject === subject)
+      && (!term || !termOf(f) || String(termOf(f)) === term) && norm(f.title).includes(q));
+    // قسم لكل مادة، وداخله الفصل ١ والفصل ٢. الفصل الفارغ يظهر «قريبًا» إلا أثناء البحث.
+    const sections = Object.entries(SUBJECTS).filter(([k]) => !subject || k === subject).map(([k, [name, color]]) => {
+      const mine = show.filter(f => (SUBJECTS[f.subject] ? f.subject : 'other') === k);
+      if (!mine.length && (q || k === 'other')) return '';
+      const terms = ['1', '2', '0'].filter(t => !term || t === term || t === '0').map(t => {
+        const here = mine.filter(f => String(termOf(f)) === t);
+        if (!here.length && (q || t === '0' || k === 'other')) return '';
+        const h = el('h4', { textContent: t === '0' ? 'ملفات عامة' : TERMS[t][0] });
+        if (!here.length) h.append(el('small', { textContent: 'قريبًا' }));
+        return el('div', { className: 'term' }, h, here.length ? el('ul', {}, ...here.map(card)) : '');
+      });
+      const box = el('section', { className: 'subject' }, el('h3', { textContent: name }), ...terms);
+      box.style.setProperty('--c', color);
+      return box;
+    });
+    $('list').replaceChildren(...(show.length ? sections : []));
     const wait = grade ? !hasFiles(grade) : !files.length;
+    $('empty').hidden = show.length > 0;
     $('emptyT').textContent = !wait ? 'لا توجد ملفات بهذا الاختيار' : grade ? `ملفات ${GRADES[grade][0]} قريبًا` : 'الملفات قريبًا';
-    $('emptyP').textContent = !wait ? 'يمكن تغيير الصف أو المادة أو كلمة البحث.' : 'كل ملف جديد سيظهر هنا جاهزًا للتنزيل المجاني.';
+    $('emptyP').textContent = !wait ? 'يمكن تغيير الصف أو المادة أو الفصل أو كلمة البحث.' : 'كل ملف جديد سيظهر هنا جاهزًا للتنزيل المجاني.';
   }
   function group(id, set) {
     $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return;
       for (const x of $(id).querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
       set(b.dataset.v); draw(); };
   }
-  group('grades', v => grade = v); group('subjects', v => subject = v);
+  group('grades', v => grade = v); group('subjects', v => subject = v); group('terms', v => term = v);
   $('q').oninput = draw;
   fetch('files.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
-    preview = !!d.preview; $('note').hidden = !preview; files = d.files; soon(); draw();
+    preview = !!d.preview; $('note').hidden = !preview; files = d.files.filter(f => !f.pending); soon(); draw();
   }).catch(() => { $('empty').hidden = false; $('emptyT').textContent = 'تعذّر تحميل قائمة الملفات'; $('emptyP').textContent = 'يمكن تحديث الصفحة والمحاولة مرة أخرى.'; });
 }
