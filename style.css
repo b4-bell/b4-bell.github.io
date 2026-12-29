@@ -23,6 +23,8 @@ button,input,select{font:inherit;color:inherit}
 .top .qabl img:first-child{height:58px}.top .qabl img:last-child{height:44px}
 .top .btn{margin-inline-start:auto}
 
+.top .mine{margin:0;background:var(--y);color:var(--g);box-shadow:inset 0 0 0 2px var(--g)}.top .mine:hover{background:var(--p)}
+
 /* الواجهة */
 .hero{background:var(--y);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
@@ -86,6 +88,7 @@ footer p{margin-inline-start:auto}
  .top .wrap{gap:12px;padding-block:10px}.top .laila{height:66px}.top .bar{height:42px}
  .top .qabl{gap:8px}.top .qabl img:first-child{height:42px}.top .qabl img:last-child{height:31px}
  .top .btn{padding:0;width:48px;flex:none}.top .btn span{display:none}
+ .top .mine{position:fixed;z-index:5;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g),0 4px 16px #0b4f5555}.top .mine svg{width:26px;height:26px}
  .hero .wrap{grid-template-columns:1fr;gap:0}.hero .txt{padding-block:30px 6px}
  .scene{max-height:270px}
  .grades button{padding:12px 2px}.grades span{padding:2px 8px;font-size:15px}

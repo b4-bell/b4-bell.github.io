@@ -1,5 +1,7 @@
 {
   const $ = id => document.getElementById(id);
+  // أيقونة اللوحة تظهر فقط في المتصفح المحفوظ فيه مفتاح الإدارة
+  try { $('mine').hidden = !localStorage.getItem(KEY); } catch {}
   let files = [], preview = false, grade = '', subject = '', term = '';
   // توحيد الحروف حتى يجد البحث «الأعداد» عند كتابة «الاعداد»
   const norm = s => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
