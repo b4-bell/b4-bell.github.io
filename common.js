@@ -8,6 +8,10 @@ const KINDS = [
   [/^(xlsx?|csv|numbers)$/, 'جدول', '#A3C555'], [/^(png|jpe?g|webp|gif|heic)$/, 'صورة', '#CDBDF0'],
   [/^(mp4|mov|webm|m4v)$/, 'فيديو', '#CDBDF0'], [/^(mp3|m4a|wav)$/, 'صوت', '#58BCCB'], [/^(zip|rar|7z)$/, 'مجلد', '#F6C445'],
 ];
+const KEY = 'b4bell-key'; // وجوده يعني جهاز الإدارة
+const isCode = c => /^[a-z0-9][a-z0-9-]{1,49}$/.test(c || '');
+const statsBase = c => `https://${c}.goatcounter.com`;
+const statId = f => f.path.replace(/^files\//, '').replace(/\.[^.]+$/, '');
 const extOf = n => (/\.([a-z0-9]{1,8})$/i.exec(n || '')?.[1] || '').toLowerCase();
 const kindOf = n => KINDS.find(k => k[0].test(extOf(n))) || [0, 'ملف', '#F6C445'];
 const num = (n, o) => new Intl.NumberFormat('ar-EG', o).format(n);

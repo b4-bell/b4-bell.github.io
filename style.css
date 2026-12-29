@@ -85,7 +85,7 @@ footer p{margin-inline-start:auto}
  .wrap{width:calc(100% - 32px)}
  .top .wrap{gap:12px;padding-block:10px}.top .laila{height:66px}.top .bar{height:42px}
  .top .qabl{gap:8px}.top .qabl img:first-child{height:42px}.top .qabl img:last-child{height:31px}
- .top .btn{padding:0;width:48px}.top .btn span{display:none}
+ .top .btn{padding:0;width:48px;flex:none}.top .btn span{display:none}
  .hero .wrap{grid-template-columns:1fr;gap:0}.hero .txt{padding-block:30px 6px}
  .scene{max-height:270px}
  .grades button{padding:12px 2px}.grades span{padding:2px 8px;font-size:15px}
@@ -95,7 +95,7 @@ footer p{margin-inline-start:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* صفحة الرفع */
-.admin{max-width:760px;padding-block:32px 80px}
+.admin{padding-block:32px 80px}
 .admin h1{font-size:36px}.admin h2{font-size:25px;margin-bottom:12px}
 .admin section{margin-top:26px;padding:24px;border-radius:22px;background:#fff;box-shadow:0 0 0 2px var(--g)}
 .admin label{display:block;margin-top:14px;font-weight:700}
@@ -111,3 +111,36 @@ footer p{margin-inline-start:auto}
 .row .btn{min-height:44px;padding-inline:16px}
 .msg{margin-top:14px;padding:10px 16px;border-radius:12px;background:var(--p);font-weight:600}
 .msg.bad{background:#D8352A;color:#fff}
+
+/* لوحة التحكم */
+#login{max-width:760px}
+#tabs{width:fit-content;max-width:100%;margin-top:20px;background:#fff}
+#tabs a{display:grid;place-items:center;min-height:46px;padding:2px 22px;border-radius:12px;font-weight:700;text-decoration:none}
+#tabs a[aria-current]{background:var(--g);color:var(--w)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 24px}
+.stat{padding:0!important;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-items:end}
+.stat>*{padding-inline:24px}
+.stat h2{grid-column:1/-1;margin:0;padding-block:12px;background:var(--c);border-bottom:2px solid var(--g)}
+.kpi{padding-block:18px 14px;line-height:1.1}.kpi strong{display:block;font-size:60px;font-weight:800;line-height:1.1}.kpi span{font-size:15px}
+.stat dl{display:flex;justify-content:space-between;gap:10px;margin:0;padding-block:18px 14px}
+.stat dt{font-size:15px}.stat dd{margin:0;font-size:26px;font-weight:800;line-height:1.2}
+.bars{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(14,1fr);margin:0!important;padding-block:8px 0!important;padding-inline:20px!important}
+.bars li{display:block;padding-inline:1px;text-align:center;border-radius:6px}
+.bars .plot{display:flex;align-items:flex-end;justify-content:center;height:120px;border-bottom:2px solid #0b4f5240}
+.bars i{width:min(100%,20px);background:var(--g);border-radius:4px 4px 0 0}
+.bars li:hover,.bars li:focus{background:var(--c)}
+.bars em{font-style:normal;font-size:13px}
+.stat .max{grid-column:1/-1;padding-block:4px 16px;font-size:14px}
+#tip{position:fixed;z-index:9;padding:6px 14px;border-radius:10px;background:var(--g);color:var(--w);font-size:14px;font-weight:600;pointer-events:none;max-width:260px}
+#top{list-style:none;padding:0;margin:0}#top li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding-block:7px}
+#top span{overflow-wrap:anywhere}#top b{font-weight:800}
+#top div{grid-column:1/-1;height:12px}#top i{display:block;height:100%;background:var(--g);border-radius:4px 0 0 4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:3px;text-align:center}
+thead th{border-radius:8px;font-weight:700;font-size:15px}tbody th{text-align:start;font-weight:700;white-space:nowrap}
+tbody td{padding:7px 4px;border-radius:8px;background:var(--g);color:var(--w);font-weight:700}
+tbody td.zero{background:var(--w);color:#4d7678;font-weight:500}
+#sum{margin-top:14px;font-size:15px}.meter{height:12px;margin-top:6px;border-radius:6px;background:#0b4f5222;overflow:hidden}.meter i{display:block;height:100%;background:var(--g);border-radius:6px}
+.fine{margin-top:18px;font-size:14px}.link{border:0;padding:8px 0;background:none;text-decoration:underline;cursor:pointer;font-weight:600}
+.msg.bad .btn{margin-inline-start:10px;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:760px){#tabs{width:100%}#tabs a{flex:1;padding-inline:4px;font-size:16px}.admin section{padding:18px}.stat>*{padding-inline:18px}.kpi strong{font-size:46px}.stat dd{font-size:21px}.stat dt{font-size:14px}.bars{padding-inline:10px!important}tbody th{font-size:14px;white-space:normal}}

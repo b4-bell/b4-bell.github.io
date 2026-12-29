@@ -14,11 +14,21 @@
     const a = el('a', { className: 'btn', href: f.path, download: saveName(f) });
     a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>تنزيل';
     a.setAttribute('aria-label', 'تنزيل ' + f.title);
+    a.addEventListener('click', () => { hit('/dl/' + statId(f), f.title); hit('/downloads', 'كل التنزيلات'); });
     if (preview) a.onclick = e => { e.preventDefault(); say('هذا ملف تجريبي. التنزيل يعمل بعد نشر الموقع.'); };
     const li = el('li', { className: 'card' }, el('div', { className: 'pic' }, icon(f.path)), el('div', { className: 'strip' }),
       el('div', { className: 'in' }, el('h5', { textContent: f.title }), el('p', { textContent: `${g[0]} · ${sizeText(f.size)}` }), a));
     li.style.setProperty('--c', s[1]); li.style.setProperty('--s', g[1]);
     return li;
+  }
+  // الإحصائيات: GoatCounter، بدون كوكيز وبدون ملفات خارجية في الصفحة. زيارات جهاز الإدارة لا تُحسب.
+  let stats = '';
+  function hit(path, title) {
+    try { if (!isCode(stats) || navigator.webdriver || localStorage.getItem(KEY)) return; } catch {}
+    const q = new URLSearchParams({ p: path, t: title, r: document.referrer, s: [screen.width, screen.height, devicePixelRatio || 1].join(), rnd: Math.random().toString(36).slice(2, 7) });
+    const url = statsBase(stats) + '/count?' + q;
+    try { if (navigator.sendBeacon(url)) return; } catch {}
+    new Image().src = url;
   }
   let timer;
   function say(t) { $('say').textContent = t; $('say').hidden = false; clearTimeout(timer); timer = setTimeout(() => $('say').hidden = true, 4000); }
@@ -65,5 +75,6 @@
   $('q').oninput = draw;
   fetch('files.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
     preview = !!d.preview; $('note').hidden = !preview; files = d.files.filter(f => !f.pending); soon(); draw();
+    if (!preview) { stats = d.stats; hit('/home', document.title); }
   }).catch(() => { $('empty').hidden = false; $('emptyT').textContent = 'تعذّر تحميل قائمة الملفات'; $('emptyP').textContent = 'يمكن تحديث الصفحة والمحاولة مرة أخرى.'; });
 }
