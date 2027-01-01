@@ -18,8 +18,16 @@
     a.setAttribute('aria-label', 'تنزيل ' + f.title);
     a.addEventListener('click', () => { hit('/dl/' + statId(f), f.title); hit('/downloads', 'كل التنزيلات'); });
     if (preview) a.onclick = e => { e.preventDefault(); say('هذا ملف تجريبي. التنزيل يعمل بعد نشر الموقع.'); };
-    const li = el('li', { className: 'card' }, el('div', { className: 'pic' }, icon(f.path)), el('div', { className: 'strip' }),
-      el('div', { className: 'in' }, el('h5', { textContent: f.title }), el('p', { textContent: `${g[0]} · ${sizeText(f.size)}` }), a));
+    // الغلاف من الملف نفسه (covers.mjs)، وأيقونة النوع لما ليس له غلاف
+    const pic = el('div', { className: 'pic' });
+    if (/^covers\/[a-z0-9-]+\.jpg$/.test(f.cover || '')) {
+      const img = el('img', { alt: '', loading: 'lazy', decoding: 'async', src: f.cover });
+      img.onerror = () => { pic.classList.remove('cover'); pic.replaceChildren(icon(f.path)); };
+      pic.classList.add('cover'); pic.append(img);
+    } else pic.append(icon(f.path));
+    pic.onclick = () => a.click();
+    const li = el('li', { className: 'card' }, pic, el('div', { className: 'strip' }),
+      el('div', { className: 'in' }, el('h5', { textContent: f.title }), el('p', { textContent: `${g[0]} · ${kindOf(f.path)[1]} · ${sizeText(f.size)}` }), a));
     li.style.setProperty('--c', s[1]); li.style.setProperty('--s', g[1]);
     return li;
   }

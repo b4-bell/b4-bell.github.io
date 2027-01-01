@@ -1,9 +1,9 @@
-# الملفات الأكبر من ٢٠ م.ب تصل من صفحة الرفع مجزأة في parts/، وهنا تُجمع في ملف واحد داخل files/
+# بعد كل رفع: تُجمع الملفات الكبيرة التي تصل مجزأة في parts/، ثم يُصنع غلاف لكل ملف جديد من محتواه
 name: join
 on:
   push:
     branches: [main]
-    paths: ['parts/**']
+    paths: ['parts/**', 'files/**', 'covers.mjs']
 permissions:
   contents: write
   pages: write
@@ -12,21 +12,21 @@ concurrency:
 jobs:
   join:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Join, commit, publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Prepare
         run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          cat > "$RUNNER_TEMP/apply.sh" <<'EOF'
+          # apply.sh <script> <message>: يعيد المحاولة من أحدث نسخة إذا تغيّر المستودع أثناء العمل
           for try in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            node join.mjs
+            node "$1" || exit 1
             git add -A
             git diff --cached --quiet && exit 0
-            git commit -qm "Join large files"
+            git commit -qm "$2"
             if git push -q origin HEAD:main; then
               gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
               exit 0
@@ -34,3 +34,18 @@ jobs:
             sleep 5
           done
           exit 1
+          EOF
+      - name: Join large files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$RUNNER_TEMP/apply.sh" join.mjs "Join large files"
+      - name: Make covers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          need=$(node covers.mjs need)
+          if [ -n "$need" ]; then
+            sudo apt-get update -q >/dev/null
+            sudo apt-get install -qy --no-install-recommends $need >/dev/null
+          fi
+          bash "$RUNNER_TEMP/apply.sh" covers.mjs "Update covers"

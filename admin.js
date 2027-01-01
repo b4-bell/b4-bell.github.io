@@ -76,7 +76,7 @@
     const room = SITE - files.reduce((n, f) => n + f.size, 0);
     if (picked.reduce((n, p) => n + p.file.size, 0) > room) return msg(`المساحة المتبقية في الموقع ${sizeText(Math.max(0, room))}. يمكن حذف ملفات قديمة أولًا.`, true);
     const big = picked.some(p => p.file.size > PART);
-    work('جارٍ الرفع…', big ? 'تم الرفع. الملفات الكبيرة تُجهَّز تلقائيًا، وتظهر للزوار خلال ٣ إلى ٥ دقائق تقريبًا.' : 'تم الرفع. يظهر الملف للزوار خلال دقيقة أو دقيقتين.', async () => {
+    work('جارٍ الرفع…', big ? 'تم الرفع. الملفات الكبيرة تُجهَّز تلقائيًا، وتظهر للزوار خلال ٣ إلى ٥ دقائق تقريبًا، ثم يظهر الغلاف تلقائيًا.' : 'تم الرفع. يظهر الملف للزوار خلال دقيقة أو دقيقتين، ثم يظهر غلافه تلقائيًا.', async () => {
       const entries = [], fresh = [], stamp = Date.now().toString(36);
       for (const [i, p] of picked.entries()) {
         const id = `${stamp}-${i + 1}`, path = `files/${id}.${extOf(p.file.name)}`, parts = Math.ceil(p.file.size / PART);
@@ -97,7 +97,7 @@
   const gone = path => now => {
     const f = now.find(x => x.path === path); if (!f) return [];
     const id = path.slice(6).replace(/\.[^.]+$/, '');
-    return (f.pending ? Array.from({ length: f.pending }, (_, n) => partPath(id, n)) : [path]).map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
+    return [...(f.pending ? Array.from({ length: f.pending }, (_, n) => partPath(id, n)) : [path]), ...(f.cover ? [f.cover] : [])].map(p => ({ path: p, mode: '100644', type: 'blob', sha: null }));
   };
   function rows() {
     board();
