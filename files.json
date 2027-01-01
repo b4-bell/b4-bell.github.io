@@ -6,7 +6,8 @@
    "subject": "math",
    "grade": 3,
    "term": 1,
-   "size": 70943648
+   "size": 70943648,
+   "cover": "covers/my8k90ka-1.jpg"
   },
   {
    "path": "files/my8i3i51-1.pdf",
@@ -14,7 +15,8 @@
    "subject": "math",
    "grade": 3,
    "size": 23620244,
-   "term": 1
+   "term": 1,
+   "cover": "covers/my8i3i51-1.jpg"
   }
  ],
  "stats": "b4bell"
